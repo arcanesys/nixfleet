@@ -210,12 +210,23 @@
                 .#checks.${system}.workspace-tests \
                 .#packages.${system}.nixfleet-agent \
                 .#packages.${system}.nixfleet-control-plane \
-                .#packages.${system}.nixfleet-cli
+                .#packages.${system}.nixfleet-cli \
+                .#packages.${system}.oci-nixfleet \
+                .#checks.${system}.oci-image-config
               check "workspace-tests" nix build ".#checks.${system}.workspace-tests" --no-link
               for pkg in nixfleet-agent nixfleet-control-plane nixfleet-cli; do
                 check "package: $pkg" \
                   nix build ".#packages.${system}.$pkg" --no-link
               done
+
+              # The OCI image layers over the crane packages above, so it
+              # belongs in this tier rather than the fast one. dockerTools
+              # is a plain derivation - no daemon, no network, no
+              # privileged ops - so it builds in the nix sandbox.
+              check "package: oci-nixfleet" \
+                nix build ".#packages.${system}.oci-nixfleet" --no-link
+              check "oci-image-config" \
+                nix build ".#checks.${system}.oci-image-config" --no-link
             fi
 
             if [ "$VM" = "1" ]; then

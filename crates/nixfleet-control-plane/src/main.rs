@@ -40,17 +40,21 @@ struct ServeFlags {
     #[arg(long, env = "NIXFLEET_CP_CLIENT_CA")]
     client_ca: Option<PathBuf>,
 
-    #[arg(long)]
+    #[arg(long, env = "NIXFLEET_CP_ARTIFACT")]
     artifact: PathBuf,
 
-    #[arg(long)]
+    #[arg(long, env = "NIXFLEET_CP_SIGNATURE")]
     signature: PathBuf,
 
-    #[arg(long, default_value = "/etc/nixfleet/cp/trust.json")]
+    #[arg(
+        long,
+        env = "NIXFLEET_CP_TRUST_FILE",
+        default_value = "/etc/nixfleet/cp/trust.json"
+    )]
     trust_file: PathBuf,
 
     /// Dev/test fallback; runtime prefers the in-memory projection from check-ins.
-    #[arg(long)]
+    #[arg(long, env = "NIXFLEET_CP_OBSERVED")]
     observed: PathBuf,
 
     #[arg(long, default_value_t = 2592000)]

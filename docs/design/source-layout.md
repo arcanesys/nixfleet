@@ -69,7 +69,7 @@ Sibling entries are mutually exclusive. Adding a third impl to an existing famil
 - **Rust code.** Lives in `crates/`, independent build graph.
 - **Per-host NixOS configuration.** Lives in the *consumer* fleet's flake (e.g. `cache.nix`, `workstation.nix`). The framework doesn't ship host configs; it ships the machinery to build them.
 - **Test fixtures and scenarios.** Live in `tests/harness/`, not in any framework layer.
-- **Internal flake plumbing** that isn't part of the public API or a NixOS module: `modules/apps.nix` (the `validate` flake-app), `modules/formatter.nix` (treefmt config), `modules/rust-packages.nix` (crane wiring). These live at `modules/` root, not in a layer subdirectory.
+- **Internal flake plumbing** that isn't part of the public API or a NixOS module: `modules/apps.nix` (the `validate` flake-app), `modules/formatter.nix` (treefmt config), `modules/rust-packages.nix` (crane wiring), `modules/oci-images.nix` (the `oci-nixfleet` container image) and `modules/oci-push.nix` (its multi-arch publish app). These live at `modules/` root, not in a layer subdirectory.
 
 ## Cross-references
 

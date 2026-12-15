@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Container images
+
+`nix build .#oci-nixfleet` produces a single OCI image carrying the control-plane server and the operator CLI, so the control plane can run on a container runtime that is not a Nix host - Kubernetes, ECS, plain Docker. The workload selects a binary with `command:`; the default is `nixfleet-control-plane serve`. The image is minimal (no shell), runs as uid 65534, exposes 8080, and keeps state in `/var/lib/nixfleet-cp`. `nix run .#oci-push -- <ref>` publishes amd64 + arm64 behind one manifest list, given binfmt emulation or a remote builder for the non-native arch.
+
+Because the control plane is AGPL and the CLI is MIT, the combined image is AGPL-3.0 as a distributed whole and is labelled `org.opencontainers.image.licenses=AGPL-3.0-only`; publishers carry the §13 source-offer obligation. The bundled CLI includes `mint-token` / `mint-operator-cert`, so operator minting tooling is present in the network-exposed pod - bounded by the control plane holding no signing keys, but stated explicitly.
+
+No agent image: the agent activates closures on the host it manages and derives identity partly from `boot_id`, which containers share. No auditor image: `nixfleet-verify-artifact` and `nixfleet-canonicalize` keep deliberately lean closures.
+
+`nixfleet-control-plane serve` gained `NIXFLEET_CP_ARTIFACT`, `NIXFLEET_CP_SIGNATURE`, `NIXFLEET_CP_OBSERVED` and `NIXFLEET_CP_TRUST_FILE`, completing the env-var surface so a deployment can be configured entirely by environment. Explicit flags still win.
+
+Operator guide: [`docs/operations/container-images.md`](docs/operations/container-images.md).
+
 ## [0.2.0] - 2026-05-11
 
 v0.2 is a complete rewrite from v0.1. The architecture inverts the v0.1 trust model: truth now lives in git and signing keys, the control plane is a caching router for already-signed intent, and the agent independently verifies every artefact it is asked to run. The v0.1 ABI is not preserved; v0.2 is a hard break, not an upgrade path.

@@ -31,6 +31,8 @@ The framework exposes two builders: `nixfleet.lib.mkFleet` (declarative fleet to
 
 `hostSpec` carries identity and locale data only — hostname, primary user, home directory, timezone, locale, platform marker, root access keys. Behaviour belongs to scopes.
 
+The control plane may alternatively run as an OCI container on a runtime that is not a Nix host (Kubernetes, ECS, Docker) - see [container images](../operations/container-images.md). The configuration surface is identical, since every flag already has a `NIXFLEET_CP_*` environment variable. Two properties of that image are deliberate and worth knowing here: it is AGPL-3.0 as a distributed whole, and it bundles the operator CLI, so `mint-token` / `mint-operator-cert` sit inside the network-exposed pod - bounded by the control plane holding no signing keys, but part of the threat model. The agent has no container form: it activates closures on the host it manages and derives identity partly from `boot_id`, which containers share.
+
 The agent and control plane are themselves NixOS service modules (`services.nixfleet-agent`, `services.nixfleet-control-plane`), not opinionated profiles. Host operators stay in charge of firewall, persistence, and TLS posture; framework concerns stay in the `services.*` namespace, with secrets wired through the consumer's chosen backend (agenix, sops, vault). Fleet repos extend `hostSpec` with their own opinionated capability flags (`isGraphical`, `isDev`, `theme`) by declaring additional options in plain NixOS modules passed via `nixosArgs.modules` on a host — the NixOS module system merges option declarations, so consumer extensions compose with framework-defined options without modifying the framework.
 
 ### 1.2 Continuous integration (the intent-signing oracle)

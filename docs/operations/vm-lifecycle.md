@@ -33,6 +33,8 @@ Once wired, the following `nix run` subcommands are available on the consuming f
 - **Port forwards** live in `hostSpec.vmPortForwards`. The host's SSH port is auto-assigned alphabetically (`2201 + index`).
 - **VLAN** must match across every VM in a fleet that needs to resolve peers by hostname. Pass the same `--vlan N` to every `start-vm` invocation.
 
+To run the control plane itself on a container runtime instead of a VM - Kubernetes, ECS, plain Docker - see [Container images](container-images.md).
+
 ## Reference fleet
 
 [nixfleet-demo](https://github.com/arcanesys/nixfleet-demo) exercises every subcommand end-to-end on a 4-VM reference fleet (`forge`, `cp`, `web-01`, `web-02`). The repo's README is a 10-step walkthrough from `build-vm` to a converged signed-GitOps loop - clone it as the fastest way to internalise the lifecycle.

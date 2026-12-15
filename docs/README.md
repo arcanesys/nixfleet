@@ -25,6 +25,7 @@ The doc tree splits by audience and lifecycle.
 | [operations/operator-cookbook.md](operations/operator-cookbook.md) | Tasks the operator does, with concrete commands |
 | [operations/bootstrap-token-lifecycle.md](operations/bootstrap-token-lifecycle.md) | Bootstrap token mint / consume / rotate |
 | [operations/vm-lifecycle.md](operations/vm-lifecycle.md) | `mkVmApps` subcommands for local VM testing |
+| [operations/container-images.md](operations/container-images.md) | `nix build .#oci-nixfleet` - run the control plane on a non-Nix container runtime |
 | [operations/testing.md](operations/testing.md) | `nix run .#validate` modes and what each runs |
 | [operations/disaster-recovery.md](operations/disaster-recovery.md) | CP teardown + recovery runbook |
 | [operations/troubleshooting.md](operations/troubleshooting.md) | Known failure modes from real-hardware testing |

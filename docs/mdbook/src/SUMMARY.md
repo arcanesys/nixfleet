@@ -28,6 +28,7 @@
 - [Operator cookbook](operations/operator-cookbook.md)
 - [Bootstrap token lifecycle](operations/bootstrap-token-lifecycle.md)
 - [VM lifecycle](operations/vm-lifecycle.md)
+- [Container images](operations/container-images.md)
 - [Testing](operations/testing.md)
 - [Disaster recovery](operations/disaster-recovery.md)
 - [Troubleshooting](operations/troubleshooting.md)
